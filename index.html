@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Veriskop | Ücretsiz CSV ve Excel Veri Analizi, Veri Kalitesi Kontrolü</title>
+<meta name="description" content="CSV ve Excel dosyanı ücretsiz analiz et: eksik ve aykırı değerler, tekrar eden satırlar, korelasyon, KVKK kişisel veri tespiti ve makine öğrenmesi hazırlık skoru. Kayıt yok, veri cihazından çıkmaz.">
+<meta name="keywords" content="csv analiz, excel veri analizi, online veri analizi, veri kalitesi, veri temizleme, eksik veri, aykırı değer, korelasyon analizi, keşifsel veri analizi, EDA, makine öğrenmesi veri hazırlığı, KVKK kişisel veri tespiti, ücretsiz veri analiz aracı, pandas kodu">
+<meta name="author" content="Veriskop">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#07080d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://veriskop.pages.dev/">
+<link rel="alternate" hreflang="tr" href="https://veriskop.pages.dev/">
+<link rel="alternate" hreflang="x-default" href="https://veriskop.pages.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Veriskop">
+<meta property="og:title" content="Veriskop | Verinin görünmeyen yüzünü aç">
+<meta property="og:description" content="Ücretsiz CSV ve Excel analizi: veri kalitesi, keşifsel veri analizi (EDA) ve ML öncesi denetim. Tamamen tarayıcında çalışır, veri yüklenmez.">
+<meta property="og:url" content="https://veriskop.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Veriskop | Ücretsiz CSV ve Excel Veri Analizi">
+<meta name="twitter:description" content="Veri kalitesi, EDA ve ML öncesi denetim. Tarayıcında çalışır; verin cihazından çıkmaz.">
+
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://veriskop.pages.dev/#site",
+      "url": "https://veriskop.pages.dev/",
+      "name": "Veriskop",
+      "inLanguage": "tr-TR"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://veriskop.pages.dev/#app",
+      "name": "Veriskop",
+      "url": "https://veriskop.pages.dev/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Veri analizi",
+      "operatingSystem": "Web tarayıcısı",
+      "browserRequirements": "JavaScript ve WebAssembly destekleyen güncel bir tarayıcı",
+      "inLanguage": "tr-TR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+      "description": "CSV ve Excel dosyaları için ücretsiz, gizlilik odaklı veri kalitesi denetimi, keşifsel veri analizi (EDA) ve makine öğrenmesi öncesi veri denetimi aracı.",
+      "featureList": [
+        "CSV, TSV, Excel (XLSX, XLS, ODS) ve JSON okuma",
+        "Türkçe sayı ve tarih biçimi tanıma",
+        "Eksik değer, tekrar eden satır ve aykırı değer tespiti",
+        "Pearson, Spearman ve Cramér's V korelasyon analizi",
+        "KVKK kapsamında kişisel veri tespiti ve maskeleme",
+        "Tarayıcıda baz model ile makine öğrenmesi hazırlık skoru",
+        "Veri temizleme ve pandas kodu üretimi",
+        "Tarayıcıda SQL sorgulama",
+        "HTML, PDF ve Markdown rapor"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Verim bir sunucuya yükleniyor mu?", "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Dosyan yalnızca senin tarayıcında okunur ve işlenir. Veriskop'un verini alan bir sunucusu yoktur." } },
+        { "@type": "Question", "name": "Veriskop ücretli mi?", "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Veriskop tamamen ücretsizdir, kayıt ya da üyelik gerektirmez." } },
+        { "@type": "Question", "name": "Hangi dosya türlerini destekliyor?", "acceptedAnswer": { "@type": "Answer", "text": "CSV, TSV, TXT, Excel (XLSX, XLSM, XLS, ODS) ve JSON dosyaları desteklenir. Excel'den kopyaladığın tabloyu yapıştırabilir ya da herkese açık bir Google E-Tablolar bağlantısı verebilirsin." } },
+        { "@type": "Question", "name": "Türkçe sayı biçimini (1.234,56) doğru okuyor mu?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Veriskop her sütun için ondalık ayırıcıyı ayrı ayrı tahmin eder; 1.234,56 ve 1,234.56 biçimlerini, gün.ay.yıl tarihlerini ve Windows-1254 Türkçe karakter kodlamasını tanır." } },
+        { "@type": "Question", "name": "Makine öğrenmesi hazırlık skoru nasıl hesaplanıyor?", "acceptedAnswer": { "@type": "Answer", "text": "Örnek sayısı, eksik veri, özellik kalitesi ve hedef sütunun sağlığı ölçülür. Hedef seçersen tarayıcıda hızlı bir doğrusal baz model eğitilir ve basit bir referansa göre ne kadar öğrenilebilir olduğu ölçülür." } },
+        { "@type": "Question", "name": "Temizlediğim veriyi Python'da kullanabilir miyim?", "acceptedAnswer": { "@type": "Answer", "text": "Evet. Yaptığın her temizlik adımı için eşdeğer pandas kodu üretilir. Temiz veriyi CSV, Excel ya da JSON olarak indirebilirsin." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-mode="quality">
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Veriskop ana sayfa">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M25.5 25.5 30 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Veriskop</span>
+  </a>
+  <nav class="topnav" aria-label="Site menüsü">
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#nasil">Nasıl çalışır</a>
+    <a href="rehber.html">Rehber</a>
+    <a href="#sss">SSS</a>
+  </nav>
+  <span class="privacy-pill" title="Dosyan bu cihazdan dışarı gönderilmez"><span class="dot"></span>Veri cihazında kalır</span>
+</header>
+
+<main id="main">
+  <!-- ============ GİRİŞ ============ -->
+  <section class="hero" id="giris" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Ücretsiz · Kayıt yok · Veri yüklenmez</p>
+      <h1 id="hero-title">CSV ve Excel verinin <em>görünmeyen</em> yüzünü aç</h1>
+      <p class="lead"><strong>Veriskop</strong>, CSV ve Excel dosyalarını <strong>tarayıcının içinde</strong> analiz eden ücretsiz bir <strong>veri kalitesi</strong> ve <strong>keşifsel veri analizi (EDA)</strong> aracı. <strong>Eksik değerleri</strong>, <strong>aykırı değerleri</strong>, <strong>tekrar eden satırları</strong> ve <strong>kişisel verileri (KVKK)</strong> saniyeler içinde bulur; verini <strong>makine öğrenmesi</strong> öncesi denetler.</p>
+    </div>
+
+    <div class="drop" id="drop-zone" tabindex="0" role="button" aria-describedby="drop-sub" aria-label="Dosya seç ya da sürükleyip bırak">
+      <div class="iris" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="drop-title">Dosyanı merceğin altına bırak</p>
+      <p class="drop-sub" id="drop-sub">CSV, TSV, Excel (XLSX, XLS, ODS) veya JSON · 300 MB'a kadar</p>
+      <input type="file" id="file-input" class="visually-hidden" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.xlsb,.ods,.json,.jsonl,.ndjson,text/csv,application/json,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" tabindex="-1" aria-hidden="true">
+      <div class="drop-actions">
+        <button type="button" class="btn primary" id="browse-btn">Dosya seç</button>
+        <button type="button" class="btn ghost" id="paste-btn">Tablo yapıştır</button>
+        <button type="button" class="btn ghost" id="url-btn">Bağlantıdan al</button>
+      </div>
+      <div class="samples">
+        <span>Örnek veriyle dene:</span>
+        <button type="button" class="link-btn" data-sample="customer">Müşteri verisi (kirli)</button>
+        <button type="button" class="link-btn" data-sample="student">Öğrenci notları</button>
+      </div>
+    </div>
+
+    <fieldset class="mode-pick">
+      <legend>Bugün merceği neye çeviriyoruz?</legend>
+      <label class="mode-card">
+        <input type="radio" name="mode" value="quality" checked>
+        <span class="mode-name">Veri kalitesi denetimi</span>
+        <span class="mode-desc">Sorunları bul, tek tıkla düzelt, temiz veriyi indir.</span>
+      </label>
+      <label class="mode-card">
+        <input type="radio" name="mode" value="learn">
+        <span class="mode-name">Öğrenci / EDA</span>
+        <span class="mode-desc">Her istatistik açıklamalı; ne gördüğünü öğren.</span>
+      </label>
+      <label class="mode-card">
+        <input type="radio" name="mode" value="ml">
+        <span class="mode-name">ML öncesi denetim</span>
+        <span class="mode-desc">Hedef seç; sızıntı, dengesizlik ve baz model.</span>
+      </label>
+    </fieldset>
+  </section>
+
+  <!-- ============ UYGULAMA ============ -->
+  <section class="app" id="app" hidden aria-label="Analiz">
+    <div class="app-head">
+      <div class="file-id">
+        <h2 id="file-name">dosya.csv</h2>
+        <div class="chips" id="file-meta"></div>
+      </div>
+      <div class="app-actions">
+        <div class="seg" role="radiogroup" aria-label="Çalışma modu">
+          <button type="button" role="radio" data-mode="quality" aria-checked="true">Kalite</button>
+          <button type="button" role="radio" data-mode="learn" aria-checked="false">Öğrenci / EDA</button>
+          <button type="button" role="radio" data-mode="ml" aria-checked="false">ML</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="explain-toggle"><span class="track"></span><span>Açıklamalar</span></label>
+        <button type="button" class="btn ghost small" id="new-file-btn">Yeni dosya</button>
+      </div>
+    </div>
+    <p class="mode-tip" id="mode-tip"></p>
+
+    <div class="tabs" role="tablist" aria-label="Analiz bölümleri">
+      <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" data-tab="overview" aria-selected="true">Genel bakış</button>
+      <button type="button" role="tab" id="tab-columns" aria-controls="panel-columns" data-tab="columns" aria-selected="false" tabindex="-1">Sütunlar</button>
+      <button type="button" role="tab" id="tab-issues" aria-controls="panel-issues" data-tab="issues" aria-selected="false" tabindex="-1">Sorunlar <span class="badge" id="badge-issues"></span></button>
+      <button type="button" role="tab" id="tab-relations" aria-controls="panel-relations" data-tab="relations" aria-selected="false" tabindex="-1">İlişkiler</button>
+      <button type="button" role="tab" id="tab-ml" aria-controls="panel-ml" data-tab="ml" aria-selected="false" tabindex="-1">ML denetimi</button>
+      <button type="button" role="tab" id="tab-clean" aria-controls="panel-clean" data-tab="clean" aria-selected="false" tabindex="-1">Temizlik <span class="badge" id="badge-steps"></span></button>
+      <button type="button" role="tab" id="tab-sql" aria-controls="panel-sql" data-tab="sql" aria-selected="false" tabindex="-1">SQL</button>
+      <button type="button" role="tab" id="tab-report" aria-controls="panel-report" data-tab="report" aria-selected="false" tabindex="-1">Rapor</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0"></section>
+    <section class="panel" role="tabpanel" id="panel-columns" aria-labelledby="tab-columns" tabindex="0" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-issues" aria-labelledby="tab-issues" tabindex="0" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-relations" aria-labelledby="tab-relations" tabindex="0" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-ml" aria-labelledby="tab-ml" tabindex="0" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-clean" aria-labelledby="tab-clean" tabindex="0" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-sql" aria-labelledby="tab-sql" tabindex="0" hidden></section>
+    <section class="panel" role="tabpanel" id="panel-report" aria-labelledby="tab-report" tabindex="0" hidden></section>
+  </section>
+
+  <!-- ============ TANITIM (arama motorları ve ilk kez gelenler için) ============ -->
+  <div id="landing-content">
+    <section class="content" id="ozellikler" aria-labelledby="ozellikler-title">
+      <h2 id="ozellikler-title">Ücretsiz veri analizi aracında neler var?</h2>
+      <div class="feature-grid">
+        <article class="feature"><h3>CSV ve Excel okuma</h3><p><strong>CSV</strong>, <strong>Excel (XLSX, XLS)</strong>, ODS ve JSON dosyalarını açar. Çok sayfalı Excel'de sayfayı sen seçersin. <strong>Türkçe sayı biçimini (1.234,56)</strong>, gün.ay.yıl tarihlerini ve Windows-1254 kodlamasını kendisi tanır.</p></article>
+        <article class="feature"><h3>Veri kalitesi skoru</h3><p>Tamlık, tekillik, tutarlılık ve aykırı değer dengesini ölçen <strong>0–100 sağlık skoru</strong>. Her sorunun nedeni ve <strong>tek tıkla düzeltmesi</strong> yanında.</p></article>
+        <article class="feature"><h3>Eksik ve aykırı değerler</h3><p><strong>Eksik veri</strong> oranları ve desenleri, <strong>Z-skor</strong> ve <strong>IQR</strong> ile <strong>aykırı değer tespiti</strong>, kutu grafiği ve histogramlar.</p></article>
+        <article class="feature"><h3>Korelasyon analizi</h3><p><strong>Pearson</strong> ve <strong>Spearman korelasyonu</strong>, kategorik sütunlar için <strong>Cramér's V</strong>, karışık çiftler için korelasyon oranı. Isı haritası ve dağılım grafiği.</p></article>
+        <article class="feature"><h3>KVKK kişisel veri tespiti</h3><p><strong>TC kimlik no</strong>, <strong>IBAN</strong>, telefon, e-posta ve kart numarası sütunlarını doğrulama algoritmalarıyla bulur. Paylaşmadan önce <strong>maskeler</strong>.</p></article>
+        <article class="feature"><h3>Makine öğrenmesi hazırlığı</h3><p>Hedef sütun seç: <strong>sınıf dengesizliği</strong>, <strong>veri sızıntısı (leakage)</strong>, özellik önemi ve tarayıcıda eğitilen <strong>baz model</strong> ile gerçek bir hazırlık skoru.</p></article>
+        <article class="feature"><h3>Veri temizleme ve pandas kodu</h3><p>Tekrarları sil, eksikleri doldur, yazım farklarını birleştir. Her adım geri alınabilir ve <strong>Python pandas kodu</strong> olarak hazır verilir.</p></article>
+        <article class="feature"><h3>Tarayıcıda SQL</h3><p>Verin üzerinde gerçek <strong>SQL sorguları</strong> çalıştır. Motor (DuckDB) senin cihazında çalışır; sorgu sonuçlarını indir.</p></article>
+        <article class="feature"><h3>Rapor ve veri sözlüğü</h3><p><strong>HTML</strong>, <strong>PDF</strong> ve <strong>Markdown</strong> rapor; otomatik <strong>veri sözlüğü</strong>. Ödevine, sunumuna ya da ekibine hazır.</p></article>
+      </div>
+    </section>
+
+    <section class="content" id="modlar" aria-labelledby="modlar-title">
+      <h2 id="modlar-title">Üç mod, tek mercek</h2>
+      <div class="three">
+        <div><h3>Veri kalitesi denetimi</h3><p>Analist ve ekipler için. Verin <strong>analize ya da raporlamaya hazır mı</strong>, hangi sütun neden sorunlu, nasıl düzelir? Sonuçta temiz dosya ve denetim raporu.</p></div>
+        <div><h3>Öğrenciler için EDA</h3><p>İstatistik dersi, proje ya da tez için. <strong>Ortalama, medyan, standart sapma, çarpıklık, korelasyon</strong>: her sayının yanında ne anlama geldiği yazar. Ürettiği pandas kodunu notebook'una yapıştırırsın.</p></div>
+        <div><h3>ML öncesi veri denetimi</h3><p>Model kurmadan önce. <strong>Hedef değişken</strong> analizi, <strong>sızıntı</strong> taraması, sınıf dengesi ve <strong>scikit-learn başlangıç kodu</strong>.</p></div>
+      </div>
+    </section>
+
+    <section class="content" id="nasil" aria-labelledby="nasil-title">
+      <h2 id="nasil-title">Nasıl çalışır?</h2>
+      <ol class="steps">
+        <li><strong>Dosyanı bırak.</strong> Dosya tarayıcının belleğinde açılır; hiçbir yere yüklenmez.</li>
+        <li><strong>Mercek tarar.</strong> Her sütunun tipi, istatistikleri, sorunları ve ilişkileri birkaç saniyede çıkar.</li>
+        <li><strong>Düzelt ve indir.</strong> Önerilen adımları uygula; temiz veriyi, raporu ve kodu indir.</li>
+      </ol>
+      <p class="note"><strong>Gizlilik nasıl sağlanıyor?</strong> Veriskop statik bir sitedir: sunucusu, veritabanı ve analitik takibi yoktur. Ağdan yalnızca analiz kütüphaneleri indirilir; verin indirilen bu kodla <strong>senin cihazında</strong> işlenir. Ayrıntılar <a href="gizlilik.html">gizlilik sayfasında</a>.</p>
+    </section>
+
+    <section class="content" id="sss" aria-labelledby="sss-title">
+      <h2 id="sss-title">Sıkça sorulan sorular</h2>
+      <details><summary>Verim bir sunucuya yükleniyor mu?</summary><p>Hayır. Dosyan yalnızca senin tarayıcında okunur ve işlenir. Veriskop'un verini alan bir sunucusu yoktur.</p></details>
+      <details><summary>Veriskop ücretli mi?</summary><p>Hayır. Veriskop tamamen ücretsizdir, kayıt ya da üyelik gerektirmez.</p></details>
+      <details><summary>Hangi dosya türlerini destekliyor?</summary><p>CSV, TSV, TXT, Excel (XLSX, XLSM, XLS, ODS) ve JSON dosyaları desteklenir. Excel'den kopyaladığın tabloyu yapıştırabilir ya da herkese açık bir Google E-Tablolar bağlantısı verebilirsin.</p></details>
+      <details><summary>Türkçe sayı biçimini (1.234,56) doğru okuyor mu?</summary><p>Evet. Veriskop her sütun için ondalık ayırıcıyı ayrı ayrı tahmin eder; 1.234,56 ve 1,234.56 biçimlerini, gün.ay.yıl tarihlerini ve Windows-1254 Türkçe karakter kodlamasını tanır.</p></details>
+      <details><summary>Makine öğrenmesi hazırlık skoru nasıl hesaplanıyor?</summary><p>Örnek sayısı, eksik veri, özellik kalitesi ve hedef sütunun sağlığı ölçülür. Hedef seçersen tarayıcıda hızlı bir doğrusal baz model eğitilir ve basit bir referansa göre ne kadar öğrenilebilir olduğu ölçülür.</p></details>
+      <details><summary>Temizlediğim veriyi Python'da kullanabilir miyim?</summary><p>Evet. Yaptığın her temizlik adımı için eşdeğer pandas kodu üretilir. Temiz veriyi CSV, Excel ya da JSON olarak indirebilirsin.</p></details>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="foot-brand">Veriskop <span>· verinin görünmeyen yüzü</span></div>
+  <nav aria-label="Alt menü">
+    <a href="rehber.html">CSV analizi rehberi</a>
+    <a href="rehber.html#sozluk">İstatistik sözlüğü</a>
+    <a href="gizlilik.html">Gizlilik</a>
+  </nav>
+  <p class="foot-note">Ücretsiz. Kayıt yok. Çerez yok. Verin cihazından çıkmaz.</p>
+</footer>
+
+<!-- Diyaloglar -->
+<dialog id="dlg-sheet" aria-labelledby="dlg-sheet-title">
+  <form method="dialog" class="dlg">
+    <h3 id="dlg-sheet-title">Hangi sayfayı analiz edelim?</h3>
+    <p class="muted">Bu Excel dosyasında birden fazla sayfa var.</p>
+    <div class="sheet-list" id="sheet-list"></div>
+    <div class="dlg-actions"><button class="btn ghost" value="cancel">Vazgeç</button></div>
+  </form>
+</dialog>
+<dialog id="dlg-paste" aria-labelledby="dlg-paste-title">
+  <form method="dialog" class="dlg">
+    <h3 id="dlg-paste-title">Tablo yapıştır</h3>
+    <p class="muted">Excel ya da Google E-Tablolar'dan hücreleri kopyala, buraya yapıştır. İlk satır başlık olmalı.</p>
+    <textarea id="paste-area" rows="10" spellcheck="false" placeholder="ad&#9;yas&#9;sehir&#10;Ayşe&#9;29&#9;İzmir"></textarea>
+    <div class="dlg-actions"><button class="btn ghost" value="cancel">Vazgeç</button><button class="btn primary" value="ok" id="paste-ok">Analiz et</button></div>
+  </form>
+</dialog>
+<dialog id="dlg-url" aria-labelledby="dlg-url-title">
+  <form method="dialog" class="dlg">
+    <h3 id="dlg-url-title">Bağlantıdan veri al</h3>
+    <p class="muted">Herkese açık bir CSV/Excel/JSON adresi ya da "bağlantıya sahip olan herkes" ile paylaşılmış bir Google E-Tablolar linki. Dosya doğrudan senin tarayıcına indirilir.</p>
+    <input type="url" id="url-input" placeholder="https://..." autocomplete="off">
+    <div class="dlg-actions"><button class="btn ghost" value="cancel">Vazgeç</button><button class="btn primary" value="ok" id="url-ok">Getir</button></div>
+  </form>
+</dialog>
+
+<div class="busy" id="busy" hidden role="status" aria-live="polite">
+  <div class="iris big" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p id="busy-text">Mercek odaklanıyor…</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><div class="noscript">Veriskop çalışmak için JavaScript'e ihtiyaç duyar. Lütfen tarayıcında JavaScript'i etkinleştir.</div></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Cloudflare aracı: hesap bilgisi içerir, repoya girmemeli
+.wrangler/
+
+# Ortam değişkenleri
+.env
+.env.*
+.dev.vars
+
+node_modules/
+__pycache__/
+*.log
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

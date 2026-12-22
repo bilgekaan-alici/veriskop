@@ -1,0 +1,11 @@
+{
+  "name": "Veriskop — Ücretsiz CSV ve Excel Veri Analizi",
+  "short_name": "Veriskop",
+  "description": "Veri kalitesi denetimi, keşifsel veri analizi ve ML öncesi denetim. Tarayıcında çalışır.",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

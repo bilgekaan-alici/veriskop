@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Gizlilik | Veriskop: Verin Cihazından Çıkmaz</title>
+<meta name="description" content="Veriskop verini sunucuya yüklemez. Dosyalar yalnızca tarayıcında işlenir; çerez, hesap ve analitik takibi yoktur.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080d">
+<link rel="canonical" href="https://veriskop.pages.dev/gizlilik">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Veriskop ana sayfa">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M25.5 25.5 30 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Veriskop</span>
+  </a>
+  <nav class="topnav" aria-label="Site menüsü"><a href="./">Analiz aracı</a><a href="rehber.html">Rehber</a></nav>
+</header>
+<main>
+<article class="article">
+  <p class="eyebrow">Gizlilik</p>
+  <h1>Verin cihazından çıkmaz</h1>
+  <p class="lead">Veriskop <strong>statik bir web sitesidir</strong>. Verini alacak bir sunucusu, veritabanı ya da hesap sistemi yoktur.</p>
+
+  <h2>Dosyana ne oluyor?</h2>
+  <ul>
+    <li>Seçtiğin dosya tarayıcının <strong>FileReader / File API</strong>'si ile yalnızca senin cihazının belleğinde okunur.</li>
+    <li>Tüm hesaplamalar (istatistik, korelasyon, model eğitimi, SQL) senin tarayıcında çalışan kodla yapılır.</li>
+    <li>Sayfayı kapattığında veri bellekten silinir. Hiçbir yere kaydedilmez.</li>
+    <li>İndirdiğin raporlar ve temiz dosyalar da cihazında oluşturulur.</li>
+  </ul>
+
+  <h2>Ağdan ne indiriliyor?</h2>
+  <p>Sayfa açıldığında ya da ilgili özelliği kullandığında yalnızca <strong>açık kaynak kütüphanelerin kodu</strong> indirilir: CSV okuyucu (PapaParse), Excel okuyucu (SheetJS), grafik kütüphanesi (Apache ECharts) ve SQL sekmesini başlatırsan veritabanı motoru (DuckDB-WASM). Bu indirmelerde verin gönderilmez; yalnızca standart tarayıcı bilgileri (IP adresi gibi) ilgili içerik dağıtım ağına (cdnjs, jsDelivr, SheetJS CDN) iletilir.</p>
+  <p><strong>Bağlantıdan al</strong> özelliğini kullanırsan, verdiğin adres doğrudan senin tarayıcından istenir; araya Veriskop'a ait bir sunucu girmez.</p>
+
+  <h2>Çerez ve takip</h2>
+  <p>Veriskop <strong>çerez kullanmaz</strong> ve analitik/izleme aracı içermez. Seçtiğin çalışma modu ve açıklama tercihi yalnızca tarayıcının yerel depolamasında (localStorage) tutulur; veri içermez ve istediğin zaman tarayıcı ayarlarından silebilirsin.</p>
+
+  <h2>Kişisel veriler (KVKK)</h2>
+  <p>Veriskop kişisel veri <strong>işlemez veya saklamaz</strong>; yüklediğin dosyadaki kişisel verileri senin için tespit eder ve maskelemene yardım eder. Dosyanın içeriğinden ve paylaşımından sen sorumlusun.</p>
+
+  <div class="cta-box"><a class="btn primary" href="./">Analize başla</a></div>
+</article>
+</main>
+<footer class="footer">
+  <div class="foot-brand">Veriskop <span>· verinin görünmeyen yüzü</span></div>
+  <nav aria-label="Alt menü"><a href="./">Analiz aracı</a><a href="rehber.html">Rehber</a></nav>
+</footer>
+</body>
+</html>

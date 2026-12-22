@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veriskop.pages.dev/sitemap.xml

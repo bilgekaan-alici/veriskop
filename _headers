@@ -1,0 +1,13 @@
+# Cloudflare Pages / Netlify güvenlik başlıkları
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
+
+# Kod güncellenince ziyaretçi hemen yeni sürümü alsın (ETag ile yeniden doğrulama)
+/js/*
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: no-cache

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>CSV Dosyası Nasıl Analiz Edilir? Adım Adım Veri Analizi Rehberi | Veriskop</title>
+<meta name="description" content="CSV ve Excel verisini adım adım analiz etmeyi öğren: eksik veri, aykırı değer, korelasyon, veri temizleme ve makine öğrenmesi hazırlığı. Örneklerle Türkçe rehber ve istatistik sözlüğü.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080d">
+<link rel="canonical" href="https://veriskop.pages.dev/rehber">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="CSV dosyası nasıl analiz edilir? Adım adım rehber">
+<meta property="og:description" content="Eksik veri, aykırı değer, korelasyon, veri temizleme ve ML hazırlığı: örneklerle Türkçe veri analizi rehberi.">
+<meta property="og:url" content="https://veriskop.pages.dev/rehber">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CSV dosyası nasıl analiz edilir? Adım adım veri analizi rehberi",
+  "inLanguage": "tr-TR",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "author": { "@type": "Organization", "name": "Veriskop" },
+  "publisher": { "@type": "Organization", "name": "Veriskop" },
+  "mainEntityOfPage": "https://veriskop.pages.dev/rehber"
+}
+</script>
+</head>
+<body>
+<div class="veil" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Veriskop ana sayfa">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M25.5 25.5 30 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Veriskop</span>
+  </a>
+  <nav class="topnav" aria-label="Site menüsü"><a href="./">Analiz aracı</a><a href="#sozluk">Sözlük</a><a href="gizlilik.html">Gizlilik</a></nav>
+</header>
+<main>
+<article class="article">
+  <p class="eyebrow">Rehber</p>
+  <h1>CSV dosyası nasıl analiz edilir? Adım adım veri analizi</h1>
+  <p class="lead">Bir <strong>CSV</strong> ya da <strong>Excel</strong> dosyasını ilk kez açtığında ne yapmalısın? Bu rehber, veri bilimcilerin her projede uyguladığı <strong>keşifsel veri analizi (EDA)</strong> sürecini sade bir dille anlatıyor. Her adımı ücretsiz <a href="./">Veriskop</a> aracıyla tarayıcında deneyebilirsin.</p>
+
+  <nav class="toc" aria-label="İçindekiler">
+    <strong>İçindekiler</strong>
+    <ol>
+      <li><a href="#yapi">Verinin yapısını anla</a></li>
+      <li><a href="#eksik">Eksik verileri bul</a></li>
+      <li><a href="#tekrar">Tekrar eden satırları temizle</a></li>
+      <li><a href="#tutarlilik">Tip ve yazım tutarlılığını kontrol et</a></li>
+      <li><a href="#aykiri">Aykırı değerleri incele</a></li>
+      <li><a href="#iliski">Değişkenler arası ilişkiye bak</a></li>
+      <li><a href="#kvkk">Kişisel verileri koru (KVKK)</a></li>
+      <li><a href="#ml">Makine öğrenmesine hazırla</a></li>
+      <li><a href="#sozluk">İstatistik sözlüğü</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="yapi">1. Verinin yapısını anla</h2>
+  <p>İlk soru basit: <strong>kaç satır, kaç sütun</strong> var ve her sütun ne tür bilgi taşıyor? Sütunlar genellikle şu tiplerden birine girer:</p>
+  <ul>
+    <li><strong>Sayısal:</strong> yaş, gelir, puan gibi ölçülebilir değerler.</li>
+    <li><strong>Kategorik:</strong> şehir, segment, bölüm gibi sınırlı sayıda seçenek.</li>
+    <li><strong>Tarih:</strong> üyelik tarihi, sipariş zamanı.</li>
+    <li><strong>Kimlik (ID):</strong> her satırda farklı olan müşteri no, sipariş no.</li>
+    <li><strong>Serbest metin:</strong> yorumlar, açıklamalar.</li>
+  </ul>
+  <p>Türkiye'de üretilen dosyalarda sık görülen bir tuzak <strong>Türkçe sayı biçimidir</strong>: <code>1.234,56</code> yazımında nokta binlik, virgül ondalık ayırıcıdır. Bunu tanımayan araçlar sayıyı metin sanar ya da bin kat yanlış okur. Veriskop her sütunun biçimini ayrı ayrı tahmin eder.</p>
+
+  <h2 id="eksik">2. Eksik verileri bul</h2>
+  <p><strong>Eksik veri</strong> yalnızca boş hücre değildir: <code>NA</code>, <code>null</code>, <code>-</code>, <code>?</code> gibi değerler de eksiktir. Her sütunun eksik oranına bak:</p>
+  <ul>
+    <li><strong>%5'in altında:</strong> genellikle doldurmak (imputation) yeterlidir. Sayısalda <strong>medyan</strong>, kategorikte <strong>en sık değer</strong> güvenli bir başlangıçtır.</li>
+    <li><strong>%5–%50 arası:</strong> eksikliğin nedenini araştır. Belirli bir grupta mı yoğunlaşıyor?</li>
+    <li><strong>%50'nin üstünde:</strong> sütunu atmayı ya da "eksik mi?" bilgisini ayrı bir özellik yapmayı düşün.</li>
+  </ul>
+  <p>Eksikliğin <strong>deseni</strong> de önemlidir. İki sütun hep birlikte boşsa (ör. bir formun ikinci sayfası), eksiklik rastgele değildir ve basit doldurma yanlı sonuç verebilir.</p>
+
+  <h2 id="tekrar">3. Tekrar eden satırları temizle</h2>
+  <p>Birebir aynı satırlar genellikle dışa aktarma ya da birleştirme hatasıdır. Sayımları şişirir, ortalamaları kaydırır ve makine öğrenmesinde test verisine sızarak skorları olduğundan yüksek gösterir. Temizlemeden önce gerçekten aynı kayıt olup olmadıklarını kontrol et.</p>
+
+  <h2 id="tutarlilik">4. Tip ve yazım tutarlılığını kontrol et</h2>
+  <p>"İstanbul", "istanbul", "ISTANBUL" ve "İstanbul " (sonda boşluk) bilgisayar için dört ayrı şehirdir. <strong>Yazım farklarını birleştirmek</strong> ve <strong>baş/son boşlukları kırpmak</strong> en kolay ve en etkili temizlik adımlarıdır. Sayısal bir sütunda "bilinmiyor" gibi metinler varsa bunlar da eksik olarak ele alınmalıdır.</p>
+
+  <h2 id="aykiri">5. Aykırı değerleri incele</h2>
+  <p><strong>Aykırı değer</strong>, diğerlerinden belirgin biçimde uzak duran gözlemdir. İki yaygın yöntem:</p>
+  <ul>
+    <li><strong>IQR yöntemi:</strong> Q1 − 1,5×IQR altı ve Q3 + 1,5×IQR üstü aykırı sayılır. Çarpık verilerde daha güvenilirdir.</li>
+    <li><strong>Z-skor:</strong> ortalamadan 3 standart sapmadan fazla uzak değerler. Yaklaşık normal dağılımlarda işe yarar.</li>
+  </ul>
+  <p>Her aykırı değer hata değildir. 999 yaşında bir müşteri giriş hatasıdır; 2,4 milyon TL gelirli bir müşteri gerçek olabilir. Silmek yerine <strong>sınırlara kırpmak (clipping)</strong> ya da <strong>log dönüşümü</strong> çoğu zaman daha iyi bir seçimdir.</p>
+
+  <h2 id="iliski">6. Değişkenler arası ilişkiye bak</h2>
+  <p><strong>Korelasyon</strong>, iki değişkenin birlikte nasıl hareket ettiğini ölçer:</p>
+  <ul>
+    <li><strong>Pearson r:</strong> doğrusal ilişki, −1 ile +1 arası.</li>
+    <li><strong>Spearman ρ:</strong> sıralamaya dayalı; doğrusal olmayan ama tek yönlü ilişkileri yakalar, aykırı değerlere dayanıklıdır.</li>
+    <li><strong>Cramér's V:</strong> iki kategorik değişken arası ilişki, 0–1.</li>
+  </ul>
+  <p>Unutma: <strong>korelasyon nedensellik değildir</strong>. Dondurma satışı ile boğulma vakaları birlikte artar; ikisinin de nedeni yaz sıcağıdır.</p>
+
+  <h2 id="kvkk">7. Kişisel verileri koru (KVKK)</h2>
+  <p>Veri setini paylaşmadan önce <strong>kişisel veri</strong> içeren sütunları bul: ad soyad, <strong>TC kimlik no</strong>, telefon, e-posta, <strong>IBAN</strong>, adres. 6698 sayılı KVKK kapsamında bu verilerin gereksiz yere paylaşılmaması gerekir. Analiz için çoğu zaman bu sütunlara ihtiyacın yoktur; sil ya da maskele. Veriskop TC kimlik ve IBAN'ı yalnızca biçimle değil, <strong>doğrulama algoritmalarıyla</strong> tespit eder.</p>
+
+  <h2 id="ml">8. Makine öğrenmesine hazırla</h2>
+  <p>Model kurmadan önce şu soruları sor:</p>
+  <ol>
+    <li><strong>Hedef değişken</strong> ne? Kategorikse sınıflandırma, sürekli sayıysa regresyon.</li>
+    <li><strong>Sınıflar dengeli mi?</strong> %95'i "Hayır" olan bir hedefte her zaman "Hayır" diyen model %95 doğruluk alır ama işe yaramaz. <strong>Dengeli doğruluk</strong> ve <strong>F1</strong> skoruna bak.</li>
+    <li><strong>Veri sızıntısı var mı?</strong> Hedefle neredeyse birebir ilişkili bir sütun (ör. "geçti mi?" tahmininde "dönem ortalaması") tahmin anında genellikle bilinmez. Modeli sahte biçimde başarılı gösterir.</li>
+    <li><strong>Basit bir model ne kadar iyi?</strong> Hızlı bir doğrusal baz model, verinin öğrenilebilir sinyal taşıyıp taşımadığını gösterir. Karmaşık modeller bu çizgiyi geçmelidir.</li>
+  </ol>
+
+  <h2 id="sozluk">İstatistik sözlüğü</h2>
+  <dl>
+    <dt>Ortalama (aritmetik ortalama)</dt><dd>Değerlerin toplamının sayısına bölümü. Uç değerlerden kolayca etkilenir.</dd>
+    <dt>Medyan</dt><dd>Değerler sıralandığında ortadaki değer. Gelir gibi çarpık verilerde tipik değeri ortalamadan daha iyi anlatır.</dd>
+    <dt>Mod</dt><dd>En sık görülen değer.</dd>
+    <dt>Standart sapma</dt><dd>Değerlerin ortalamadan tipik uzaklığı. Büyükse veri dağınıktır.</dd>
+    <dt>Çeyrekler (Q1, Q3) ve IQR</dt><dd>Değerlerin %25'i Q1'in, %75'i Q3'ün altındadır. IQR = Q3 − Q1, verinin ortadaki yarısının genişliğidir.</dd>
+    <dt>Çarpıklık (skewness)</dt><dd>Dağılımın simetriden sapması. Pozitifse sağda uzun kuyruk (birkaç çok büyük değer) vardır.</dd>
+    <dt>Basıklık (kurtosis)</dt><dd>Uç değerlerin normal dağılıma göre ne kadar sık olduğu. Pozitif fazla basıklık "kalın kuyruk" demektir.</dd>
+    <dt>Z-skor</dt><dd>Bir değerin ortalamadan kaç standart sapma uzakta olduğu.</dd>
+    <dt>Kardinalite</dt><dd>Bir sütundaki farklı değer sayısı.</dd>
+    <dt>One-hot kodlama</dt><dd>Kategorik bir sütunu her kategori için 0/1 değerli ayrı sütunlara çevirme.</dd>
+    <dt>Veri sızıntısı (data leakage)</dt><dd>Modelin, gerçek tahmin anında erişemeyeceği bir bilgiyi eğitimde kullanması.</dd>
+    <dt>Dengeli doğruluk (balanced accuracy)</dt><dd>Her sınıfın doğru tahmin oranının ortalaması; dengesiz veride doğruluktan daha dürüsttür.</dd>
+    <dt>R² (belirleme katsayısı)</dt><dd>Regresyonda hedefteki değişimin model tarafından açıklanan oranı. 1 kusursuz, 0 ortalamayı tahmin etmek kadar.</dd>
+    <dt>Permütasyon önemi</dt><dd>Bir özelliğin değerleri karıştırıldığında model skorunun ne kadar düştüğü.</dd>
+  </dl>
+
+  <div class="cta-box">
+    <p><strong>Teoriden pratiğe:</strong> kendi CSV ya da Excel dosyanla bu adımların hepsini birkaç saniyede gör.</p>
+    <a class="btn primary" href="./">Veriskop'u ücretsiz aç</a>
+  </div>
+</article>
+</main>
+<footer class="footer">
+  <div class="foot-brand">Veriskop <span>· verinin görünmeyen yüzü</span></div>
+  <nav aria-label="Alt menü"><a href="./">Analiz aracı</a><a href="gizlilik.html">Gizlilik</a></nav>
+</footer>
+</body>
+</html>
